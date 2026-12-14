@@ -40,7 +40,7 @@ export function Hero() {
               business intelligence, quality assurance and Agile delivery. A mathematical engineering background still shapes
               how I approach complex operational problems.
             </p>
-            <p>
+            <p className="text-left">
               Want to talk about a role or a project? Write to <A href={`mailto:${profile.email}`}>{profile.email}</A>.
             </p>
           </div>
