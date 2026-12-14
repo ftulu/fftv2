@@ -1,23 +1,38 @@
 "use client";
 
 import { downloadCv } from "./download-cv";
-import { openCommandMenu } from "./Sidebar";
 
-const key = "rounded border border-line px-1.5 py-0.5 text-ink transition-colors hover:border-accent hover:text-accent";
+export const openCommandMenu = () => window.dispatchEvent(new Event("open-command-menu"));
 
-/** The shortcut hints double as buttons, so they also work on touch devices. */
+/** Highlighted "Press R" pill; it is also a button, so it works on touch devices. */
+export function DownloadHint({ compact = false }: { compact?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={downloadCv}
+      aria-label="Download résumé (PDF), shortcut R"
+      className={`group inline-flex items-center gap-2.5 rounded-full border border-accent/40 bg-accent-soft py-1 pl-1 pr-3.5 font-medium text-accent transition-colors hover:border-accent hover:bg-accent hover:text-white whitespace-nowrap ${compact ? "text-xs" : "text-sm"}`}
+    >
+      <kbd className="grid size-6 place-items-center rounded-full bg-accent text-xs font-bold text-white transition-colors group-hover:bg-white group-hover:text-accent">
+        R
+      </kbd>
+      Press R to download résumé
+    </button>
+  );
+}
+
 export function ShortcutHint() {
   return (
-    <p className="flex flex-wrap items-center gap-x-1.5 gap-y-2 text-xs text-muted">
-      Press
-      <button type="button" onClick={downloadCv} className={key} aria-label="Download CV (R)">
-        R
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+      <DownloadHint />
+      <button
+        type="button"
+        onClick={openCommandMenu}
+        className="text-xs text-muted transition-colors hover:text-accent"
+        aria-label="Open command menu (Ctrl+K)"
+      >
+        <kbd className="rounded border border-line px-1.5 py-0.5">⌘K / Ctrl K</kbd> for everything
       </button>
-      for résumé ·
-      <button type="button" onClick={openCommandMenu} className={key} aria-label="Open command menu (Ctrl+K)">
-        ⌘K / Ctrl K
-      </button>
-      for everything
-    </p>
+    </div>
   );
 }
