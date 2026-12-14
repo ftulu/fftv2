@@ -8,7 +8,7 @@ export const profile = {
   siteUrl: "https://fftulu-digital.vercel.app",
   cvPdf: "/assets/resume_fft.pdf",
   cvDownloadName: "Fethi-Firat-Tulu-CV.pdf",
-  portrait: "/assets/images/fft_pic.jpg",
+  portrait: "/assets/images/fft_portrait.jpg",
   summary:
     "I design, govern and run IT Service Management for business-critical services. Eight years across Mercedes-Benz and ING in ServiceNow, ITIL4, Major Incident, Change and Problem Management.",
   description:

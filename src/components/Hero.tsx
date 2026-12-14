@@ -22,41 +22,38 @@ export function Hero() {
       >
         {profile.name}.
       </h1>
-      <div className="mt-6 flex flex-col-reverse gap-8 sm:flex-row sm:justify-between">
-        <div className="min-w-0 flex-1 space-y-6">
-          <ShortcutHint />
-          <div className="space-y-4 leading-relaxed">
-            <p>
-              I am an IT Service Management professional who has delivered enterprise-scale ITSM at{" "}
-              <A href="https://www.mercedes-benz.com.tr/passengercars/the-brand/sdc-en.html">Mercedes-Benz Tech Turkey</A> and{" "}
-              <A href="https://www.ing.com.tr/en">ING</A>, working with Development, Cloud, Infrastructure and Product teams
-              on the governance and operational excellence of business-critical services.
-            </p>
-            <p>
-              My career started during university with internships at <A href="https://www.leaseplan.com/">LeasePlan</A>,{" "}
-              <A href="https://www.gtech.com.tr/en/">Gtech</A>, <A href="https://www.cimri.com">Cimri.com</A> and{" "}
-              <A href="https://www.garantibbvateknoloji.com.tr">Garanti BBVA Technology</A>, across software development,
-              business intelligence, quality assurance and Agile delivery. A mathematical engineering background still shapes
-              how I approach complex operational problems.
-            </p>
-            <p>
-              Want to talk about a role or a project? Write to <A href={`mailto:${profile.email}`}>{profile.email}</A>.
-            </p>
-          </div>
-          <p className="text-xs text-muted">
-            Education · <A href={profile.education.url}>{profile.education.school}</A> · {profile.education.degree} ·{" "}
-            {profile.education.year}
+      <div className="mt-6 max-w-2xl space-y-6">
+        <ShortcutHint />
+        <div className="space-y-4 leading-relaxed">
+          <p>
+            I am an IT Service Management professional who has delivered enterprise-scale ITSM at{" "}
+            <A href="https://www.mercedes-benz.com.tr/passengercars/the-brand/sdc-en.html">Mercedes-Benz Tech Turkey</A> and{" "}
+            <A href="https://www.ing.com.tr/en">ING</A>, working with Development, Cloud, Infrastructure and Product teams
+            on the governance and operational excellence of business-critical services.
+          </p>
+          <p>
+            My career started during university with internships at <A href="https://www.leaseplan.com/">LeasePlan</A>,{" "}
+            <A href="https://www.gtech.com.tr/en/">Gtech</A>, <A href="https://www.cimri.com">Cimri.com</A> and{" "}
+            <A href="https://www.garantibbvateknoloji.com.tr">Garanti BBVA Technology</A>, across software development,
+            business intelligence, quality assurance and Agile delivery. A mathematical engineering background still shapes
+            how I approach complex operational problems.
+          </p>
+          <p>
+            Want to talk about a role or a project? Write to <A href={`mailto:${profile.email}`}>{profile.email}</A>.
           </p>
         </div>
         <Image
           src={profile.portrait}
           alt={`Portrait of ${profile.name}`}
-          width={772}
-          height={839}
-          priority
+          width={864}
+          height={864}
           sizes="(min-width: 640px) 256px, 224px"
-          className="h-auto w-56 shrink-0 self-start rounded-2xl border border-line object-cover grayscale-[15%] sm:w-64"
+          className="mx-auto h-auto w-56 rounded-2xl border border-line object-cover grayscale-[15%] sm:w-64"
         />
+        <p className="text-xs text-muted">
+          Education · <A href={profile.education.url}>{profile.education.school}</A> · {profile.education.degree} ·{" "}
+          {profile.education.year}
+        </p>
       </div>
     </section>
   );
