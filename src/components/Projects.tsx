@@ -11,7 +11,7 @@ function Mark({ p, size }: { p: Project; size: "sm" | "lg" }) {
   return (
     <span aria-hidden="true" className={`grid shrink-0 place-items-center border border-line bg-white ${box}`}>
       {p.logo ? (
-        <Image src={p.logo} alt="" width={64} height={64} unoptimized className="size-full object-contain" />
+        <Image src={p.logo} alt="" width={64} height={64} unoptimized className={`object-contain ${size === "sm" ? "size-6" : "size-16"}`} />
       ) : (
         <span className={`font-semibold text-ink ${size === "sm" ? "text-xs" : "text-3xl"}`}>{p.monogram}</span>
       )}

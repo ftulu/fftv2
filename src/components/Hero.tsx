@@ -8,19 +8,45 @@ const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
   </a>
 );
 
-/** 01 Overview: intro, bio and education in one section. */
+/** 01 Overview: name, bio and education in one section. */
 export function Hero() {
   return (
     <section id="overview" aria-labelledby="overview-h" className="pb-14 pt-6 lg:pt-16">
       <p className="mb-6 flex items-center gap-2 text-xs text-muted">
         <span className="font-semibold text-accent">01</span> Overview
       </p>
-      <div className="flex flex-col-reverse gap-8 sm:flex-row sm:items-end sm:justify-between">
-        <div className="max-w-xl space-y-5">
-          <h1 id="overview-h" className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-            {profile.name}.
-          </h1>
+      {/* clamp keeps the full name on one line from 375px phones up */}
+      <h1
+        id="overview-h"
+        className="whitespace-nowrap text-[clamp(1.75rem,8.5vw,3.75rem)] font-bold leading-[1.05] tracking-tight"
+      >
+        {profile.name}.
+      </h1>
+      <div className="mt-6 flex flex-col-reverse gap-8 sm:flex-row sm:justify-between">
+        <div className="min-w-0 flex-1 space-y-6">
           <ShortcutHint />
+          <div className="space-y-4 leading-relaxed">
+            <p>
+              I am an IT Service Management professional who has delivered enterprise-scale ITSM at{" "}
+              <A href="https://www.mercedes-benz.com.tr/passengercars/the-brand/sdc-en.html">Mercedes-Benz Tech Turkey</A> and{" "}
+              <A href="https://www.ing.com.tr/en">ING</A>, working with Development, Cloud, Infrastructure and Product teams
+              on the governance and operational excellence of business-critical services.
+            </p>
+            <p>
+              My career started during university with internships at <A href="https://www.leaseplan.com/">LeasePlan</A>,{" "}
+              <A href="https://www.gtech.com.tr/en/">Gtech</A>, <A href="https://www.cimri.com">Cimri.com</A> and{" "}
+              <A href="https://www.garantibbvateknoloji.com.tr">Garanti BBVA Technology</A>, across software development,
+              business intelligence, quality assurance and Agile delivery. A mathematical engineering background still shapes
+              how I approach complex operational problems.
+            </p>
+            <p>
+              Want to talk about a role or a project? Write to <A href={`mailto:${profile.email}`}>{profile.email}</A>.
+            </p>
+          </div>
+          <p className="text-xs text-muted">
+            Education · <A href={profile.education.url}>{profile.education.school}</A> · {profile.education.degree} ·{" "}
+            {profile.education.year}
+          </p>
         </div>
         <Image
           src={profile.portrait}
@@ -29,33 +55,9 @@ export function Hero() {
           height={839}
           priority
           sizes="(min-width: 640px) 256px, 224px"
-          className="h-auto w-56 shrink-0 rounded-2xl border border-line object-cover grayscale-[15%] sm:w-64"
+          className="h-auto w-56 shrink-0 self-start rounded-2xl border border-line object-cover grayscale-[15%] sm:w-64"
         />
       </div>
-
-      <div className="mt-12 max-w-2xl space-y-4 leading-relaxed">
-        <p>
-          I am an IT Service Management professional who has delivered enterprise-scale ITSM at{" "}
-          <A href="https://www.mercedes-benz.com.tr/passengercars/the-brand/sdc-en.html">Mercedes-Benz Tech Turkey</A> and{" "}
-          <A href="https://www.ing.com.tr/en">ING</A>, working with Development, Cloud, Infrastructure and Product teams on
-          the governance and operational excellence of business-critical services.
-        </p>
-        <p>
-          My career started during university with internships at <A href="https://www.leaseplan.com/">LeasePlan</A>,{" "}
-          <A href="https://www.gtech.com.tr/en/">Gtech</A>, <A href="https://www.cimri.com">Cimri.com</A> and{" "}
-          <A href="https://www.garantibbvateknoloji.com.tr">Garanti BBVA Technology</A>, across software development,
-          business intelligence, quality assurance and Agile delivery. A mathematical engineering background still shapes how
-          I approach complex operational problems.
-        </p>
-        <p>
-          Want to talk about a role or a project? Write to <A href={`mailto:${profile.email}`}>{profile.email}</A>.
-        </p>
-      </div>
-
-      <p className="mt-8 text-xs text-muted">
-        Education · <A href={profile.education.url}>{profile.education.school}</A> · {profile.education.degree} ·{" "}
-        {profile.education.year}
-      </p>
     </section>
   );
 }

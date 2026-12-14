@@ -21,18 +21,20 @@ export function DownloadHint({ compact = false }: { compact?: boolean }) {
   );
 }
 
+const hint = "text-xs text-muted transition-colors hover:text-accent";
+const key = "rounded border border-line px-1.5 py-0.5";
+
+/** Quiet hints under the name; both double as buttons for touch devices. */
 export function ShortcutHint() {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-      <DownloadHint />
-      <button
-        type="button"
-        onClick={openCommandMenu}
-        className="text-xs text-muted transition-colors hover:text-accent"
-        aria-label="Open command menu (Ctrl+K)"
-      >
-        <kbd className="rounded border border-line px-1.5 py-0.5">⌘K / Ctrl K</kbd> for everything
+    <p className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
+      <button type="button" onClick={downloadCv} className={hint} aria-label="Download résumé (PDF), shortcut R">
+        Press <kbd className={key}>R</kbd> to download résumé
       </button>
-    </div>
+      <span className="text-xs text-muted" aria-hidden="true">·</span>
+      <button type="button" onClick={openCommandMenu} className={hint} aria-label="Open command menu (Ctrl+K)">
+        <kbd className={key}>⌘K / Ctrl K</kbd> for everything
+      </button>
+    </p>
   );
 }
