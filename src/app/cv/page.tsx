@@ -57,7 +57,7 @@ export default function CvPage() {
           </ul>
           <h2 className="mt-5 mb-2 font-mono text-xs uppercase tracking-wider text-accent">Education</h2>
           <p>
-            {profile.education.school} · {profile.education.degree}
+            {profile.education.school} · {profile.education.degree} · {profile.education.year}
           </p>
           <h2 className="mt-5 mb-2 font-mono text-xs uppercase tracking-wider text-accent">Languages</h2>
           <p>{languages.map((l) => `${l.name} (${l.level})`).join(" · ")}</p>

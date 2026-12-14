@@ -117,8 +117,9 @@ async function GithubGrid() {
           aria-label={`GitHub contribution calendar: ${c.total} contributions in the last year`}
           className="flex w-max gap-[3px]"
         >
-          {c.weeks.map((w) => (
-            <div key={w[0]?.date} className="flex flex-col gap-[3px]">
+          {c.weeks.map((w, i) => (
+            // phones only fit ~24 weeks: show the latest ones, not the oldest
+            <div key={w[0]?.date} className={`flex-col gap-[3px] ${i < c.weeks.length - 24 ? "hidden sm:flex" : "flex"}`}>
               {w.map((d) => (
                 <span key={d.date} title={`${d.count} on ${d.date}`} className={`size-2.5 rounded-[2px] ${LEVELS[level(d.count)]}`} />
               ))}

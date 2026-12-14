@@ -3,7 +3,7 @@ export type Photo = { src: string; alt: string; width: number; height: number };
 export const photos: Photo[] = [
   {
     "src": "/assets/images/1newborn.jpg",
-    "alt": "My son came to the world. Welcome home!",
+    "alt": "My son was born. Welcome home!",
     "width": 750,
     "height": 1000
   },

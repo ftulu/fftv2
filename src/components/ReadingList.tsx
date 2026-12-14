@@ -53,7 +53,7 @@ export function ReadingList({ years }: { years: ReadingYear[] }) {
             <details key={y.year} open={i === 0} className="border-b border-line">
               <summary className="flex items-center gap-4 py-3.5">
                 <span className="font-mono text-sm font-medium">{y.year}</span>
-                <span className="flex-1 font-mono text-xs text-muted">{total} titles</span>
+                <span className="flex-1 font-mono text-xs text-muted">{total} {total === 1 ? "title" : "titles"}</span>
                 <Chevron />
               </summary>
               <div className="space-y-5 pb-6">

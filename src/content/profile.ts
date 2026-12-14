@@ -10,7 +10,7 @@ export const profile = {
   cvDownloadName: "Fethi-Firat-Tulu-CV.pdf",
   portrait: "/assets/images/fft_portrait.jpg",
   summary:
-    "I design, govern and run IT Service Management for business-critical services. Eight years across Mercedes-Benz and ING in ServiceNow, ITIL4, Major Incident, Change and Problem Management.",
+    "IT Service Management professional with nearly eight years at ING and Mercedes-Benz. Experienced in ServiceNow, ITIL4-based Incident, Change and Problem Management, and 24×7 Major Incident coordination for business-critical services.",
   description:
     "Fethi Fırat Tülü is a Senior IT Service Management professional with enterprise experience at Mercedes-Benz and ING in ServiceNow, ITIL4, Major Incident, Change and Problem Management.",
   education: {
