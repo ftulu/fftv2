@@ -92,6 +92,7 @@ export function OffShift() {
         <Link href="/hobbies" className="inline-block text-sm text-accent underline-offset-4 hover:underline">
           See all {photos.length} photos →
         </Link>
+        <GithubGrid />
       </div>
     </Section>
   );
@@ -100,11 +101,16 @@ export function OffShift() {
 const LEVELS = ["bg-line", "bg-[#b9dccd]", "bg-[#7fbfa5]", "bg-[#3f9479]", "bg-accent"];
 const level = (n: number) => (n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 10 ? 3 : 4);
 
-export async function Activity() {
+/** GitHub contribution grid, shown at the end of Off-shift. */
+async function GithubGrid() {
   const c = await getContributions();
   if (!c) return null;
   return (
-    <Section id="activity" aside={`${c.total} contributions · last 12 months`}>
+    <div className="space-y-3">
+      <p className="flex items-baseline justify-between gap-4 text-xs text-muted">
+        <span className="font-medium text-ink">On GitHub</span>
+        <span>{c.total} contributions · last 12 months</span>
+      </p>
       <div className="overflow-x-auto">
         <div
           role="img"
@@ -124,10 +130,10 @@ export async function Activity() {
         href="https://github.com/ftulu"
         target="_blank"
         rel="noopener"
-        className="mt-4 inline-block text-sm text-accent underline-offset-4 hover:underline"
+        className="inline-block text-sm text-accent underline-offset-4 hover:underline"
       >
         github.com/ftulu ↗
       </a>
-    </Section>
+    </div>
   );
 }

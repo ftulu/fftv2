@@ -1,7 +1,7 @@
 import { Hero } from "@/components/Hero";
 import { ChangeLog } from "@/components/ChangeLog";
 import { Projects } from "@/components/Projects";
-import { Activity, OffShift, Reading } from "@/components/LiveSections";
+import { OffShift, Reading } from "@/components/LiveSections";
 
 export default function Home() {
   return (
@@ -11,7 +11,6 @@ export default function Home() {
       <Projects />
       <Reading />
       <OffShift />
-      <Activity />
     </>
   );
 }

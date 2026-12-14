@@ -51,7 +51,6 @@ export const sections = [
   { id: "projects", label: "Projects" },
   { id: "reading", label: "Reading & Watching" },
   { id: "off-shift", label: "Off-shift" },
-  { id: "activity", label: "Activity" },
 ] as const;
 
 // Only used by the printable /cv page.
