@@ -73,9 +73,6 @@ export function CommandMenu() {
               {s.label} <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
             </Command.Item>
           ))}
-          <Command.Item className={item} onSelect={run(() => router.push("/hobbies"))}>
-            Photo gallery
-          </Command.Item>
         </Command.Group>
         <Command.Group heading="Contact" className={group}>
           <Command.Item className={item} onSelect={run(() => navigator.clipboard?.writeText(profile.email))}>
