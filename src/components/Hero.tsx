@@ -26,7 +26,7 @@ export function Hero() {
         <ShortcutHint />
         {/* photo beside the bio, top-aligned with the first paragraph; above the bio on mobile */}
         <div className="flex flex-col-reverse gap-8 sm:flex-row">
-          <div className="min-w-0 flex-1 space-y-4 leading-relaxed">
+          <div className="min-w-0 flex-1 space-y-4 leading-relaxed hyphens-auto sm:text-justify">
             <p>
               I am an IT Service Management professional who has delivered enterprise-scale ITSM at{" "}
               <A href="https://www.mercedes-benz.com.tr/passengercars/the-brand/sdc-en.html">Mercedes-Benz Tech Turkey</A> and{" "}
