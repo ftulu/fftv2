@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { certifications, profile } from "@/content/profile";
+import { profile } from "@/content/profile";
 import { ShortcutHint } from "./ShortcutHint";
 
 const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
@@ -8,7 +8,7 @@ const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
   </a>
 );
 
-/** 01 Overview: intro, bio, certifications and education in one section. */
+/** 01 Overview: intro, bio and education in one section. */
 export function Hero() {
   return (
     <section id="overview" aria-labelledby="overview-h" className="pb-14 pt-6 lg:pt-16">
@@ -20,7 +20,6 @@ export function Hero() {
           <h1 id="overview-h" className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
             {profile.name}.
           </h1>
-          <p className="text-lg leading-relaxed text-muted">{profile.summary}</p>
           <ShortcutHint />
         </div>
         <Image
@@ -29,8 +28,8 @@ export function Hero() {
           width={772}
           height={839}
           priority
-          sizes="160px"
-          className="h-auto w-32 rounded-xl border border-line object-cover grayscale-[15%] sm:w-40"
+          sizes="(min-width: 640px) 256px, 224px"
+          className="h-auto w-56 shrink-0 rounded-2xl border border-line object-cover grayscale-[15%] sm:w-64"
         />
       </div>
 
@@ -53,21 +52,7 @@ export function Hero() {
         </p>
       </div>
 
-      <ul className="mt-8 flex flex-wrap gap-2" aria-label="Certifications">
-        {certifications.map((c) => (
-          <li
-            key={c}
-            className="flex items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-3 py-1 text-sm text-accent"
-          >
-            <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
-              <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-            {c}
-          </li>
-        ))}
-      </ul>
-
-      <p className="mt-6 text-xs text-muted">
+      <p className="mt-8 text-xs text-muted">
         Education · <A href={profile.education.url}>{profile.education.school}</A> · {profile.education.degree} ·{" "}
         {profile.education.year}
       </p>

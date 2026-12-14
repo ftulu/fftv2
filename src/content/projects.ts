@@ -71,6 +71,7 @@ export const projects: Project[] = [
   },
   {
     monogram: "IN",
+    logo: "/assets/logos/ing.svg",
     company: "ING",
     title: "ServiceNow and Azure DevOps Integration",
     role: "IT Change and Problem Analyst",
@@ -81,6 +82,7 @@ export const projects: Project[] = [
   },
   {
     monogram: "IN",
+    logo: "/assets/logos/ing.svg",
     company: "ING",
     title: "Change Request Gamification",
     role: "IT Change and Problem Analyst",
@@ -91,6 +93,7 @@ export const projects: Project[] = [
   },
   {
     monogram: "LP",
+    logo: "/assets/logos/leaseplan.svg",
     company: "LeasePlan",
     title: "FleetNet Reporting Enhancement",
     role: "Software Development Intern",
