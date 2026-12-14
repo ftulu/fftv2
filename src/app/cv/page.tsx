@@ -30,7 +30,7 @@ export default function CvPage() {
       <h2 className="mt-7 mb-3 font-mono text-xs uppercase tracking-wider text-accent">Experience</h2>
       <div className="space-y-5">
         {roles.map((r) => (
-          <section key={r.number} className="break-inside-avoid">
+          <section key={r.title} className="break-inside-avoid">
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="font-semibold">{r.title}</h3>
               <span className="shrink-0 font-mono text-xs text-muted">{r.start ? `${r.start} – ${r.end}` : `until ${r.end}`}</span>

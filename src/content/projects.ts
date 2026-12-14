@@ -1,5 +1,7 @@
 export type Project = {
   monogram: string;
+  /** SVG in public/assets/logos; the monogram shows when there is none. */
+  logo?: string;
   company: string;
   title: string;
   role: string;
@@ -13,6 +15,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     monogram: "MB",
+    logo: "/assets/logos/mercedes-benz.svg",
     company: "Mercedes-Benz AG",
     title: "Enterprise Major Incident Management",
     role: "Senior IT Service Management Process Manager",
@@ -23,6 +26,7 @@ export const projects: Project[] = [
   },
   {
     monogram: "MB",
+    logo: "/assets/logos/mercedes-benz.svg",
     company: "Mercedes-Benz AG",
     title: "Product Data Management (PDM) Governance",
     role: "Senior IT Service Management Process Manager",
@@ -33,6 +37,7 @@ export const projects: Project[] = [
   },
   {
     monogram: "MB",
+    logo: "/assets/logos/mercedes-benz.svg",
     company: "Mercedes-Benz AG",
     title: "Build-Up of a New ITSM Team for PDM",
     role: "Senior IT Service Management Process Manager",
@@ -44,6 +49,7 @@ export const projects: Project[] = [
   },
   {
     monogram: "MB",
+    logo: "/assets/logos/mercedes-benz.svg",
     company: "Mercedes-Benz AG",
     title: "New Support Process of Vehicle Booking System",
     role: "Senior IT Service Management Process Manager",
@@ -54,6 +60,7 @@ export const projects: Project[] = [
   },
   {
     monogram: "MB",
+    logo: "/assets/logos/mercedes-benz.svg",
     company: "Mercedes-Benz AG",
     title: "CISM Ticketing Tool Migration to ServiceNow",
     role: "IT Service Management Process Manager",
@@ -95,6 +102,7 @@ export const projects: Project[] = [
   },
   {
     monogram: "GB",
+    logo: "/assets/logos/garanti-bbva.svg",
     company: "Garanti BBVA Technology",
     title: "SesTek Improvements",
     role: "Intern",
@@ -107,6 +115,7 @@ export const projects: Project[] = [
   },
   {
     monogram: "YT",
+    logo: "/assets/logos/ytu.svg",
     company: "Yıldız Technical University",
     title: "Academic Research",
     role: "Undergraduate Researcher",

@@ -1,5 +1,4 @@
 export type Role = {
-  number: string;
   company: string;
   team: string;
   title: string;
@@ -9,10 +8,9 @@ export type Role = {
   bullets: string[];
 };
 
-// Change-record styled; text from resume_fft.pdf with typos fixed.
+// Text from resume_fft.pdf with typos fixed.
 export const roles: Role[] = [
   {
-    number: "CHG0002023",
     company: "Mercedes-Benz AG",
     team: "Software Quality & Process Engineering",
     title: "Senior IT Service Management Process Manager",
@@ -31,7 +29,6 @@ export const roles: Role[] = [
     ],
   },
   {
-    number: "CHG0001023",
     company: "Mercedes-Benz AG",
     team: "Software Quality & Process Engineering",
     title: "IT Service Management Process Manager",
@@ -47,7 +44,6 @@ export const roles: Role[] = [
     ],
   },
   {
-    number: "CHG0001121",
     company: "Mercedes-Benz AG",
     team: "Global Tech-Hub",
     title: "IT Service Management Specialist",
@@ -62,7 +58,6 @@ export const roles: Role[] = [
     ],
   },
   {
-    number: "CHG0000918",
     company: "ING",
     team: "IT Change & Problem Management",
     title: "IT Change and Problem Analyst",
@@ -79,7 +74,6 @@ export const roles: Role[] = [
     ],
   },
   {
-    number: "CHG0000715",
     company: "LeasePlan · Gtech · Cimri.com · Garanti BBVA Technology",
     team: "Internships & early career",
     title: "Software, BI and QA internships",

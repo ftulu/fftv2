@@ -21,13 +21,6 @@ export const profile = {
   },
 };
 
-export const kpis = [
-  { value: 8, suffix: "+", label: "years in enterprise IT" },
-  { value: 2, suffix: "", label: "global orgs · Mercedes-Benz, ING" },
-  { value: 24, suffix: "×7", label: "Major Incident Manager on Duty" },
-  { value: 4, suffix: "", label: "certifications" },
-];
-
 export const certifications = [
   "ITIL4 Managing Professional · CDS",
   "ITIL4 Foundation",
@@ -56,13 +49,12 @@ export const sections = [
   { id: "overview", label: "Overview" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
-  { id: "toolkit", label: "Toolkit" },
-  { id: "about", label: "About" },
   { id: "reading", label: "Reading & Watching" },
   { id: "off-shift", label: "Off-shift" },
   { id: "activity", label: "Activity" },
 ] as const;
 
+// Only used by the printable /cv page.
 export const toolkit: { key: string; values: string[] }[] = [
   { key: "itsm", values: ["ServiceNow (ITSM, CMDB, IRM)", "Smax", "CISM"] },
   { key: "frameworks", values: ["ITIL4", "SOX", "COBIT"] },
