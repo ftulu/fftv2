@@ -52,8 +52,8 @@ function NavList({ active, onPick }: { active: number; onPick?: () => void }) {
             href={`/#${s.id}`}
             onClick={onPick}
             aria-current={i === active ? "location" : undefined}
-            className={`group flex items-baseline gap-3 py-0.5 text-sm transition-colors ${
-              i === active ? "text-accent" : "text-muted hover:text-ink"
+            className={`group relative flex items-baseline gap-3 py-0.5 text-sm transition-colors before:absolute before:-left-4 before:top-1/2 before:h-px before:w-3 before:origin-left before:bg-accent before:transition-transform ${
+              i === active ? "text-accent before:scale-x-100" : "text-muted before:scale-x-0 hover:text-ink"
             }`}
           >
             <span className="font-mono text-xs">{pad(i)}</span>
@@ -138,7 +138,7 @@ export function Sidebar() {
           </div>
         </div>
         {menuOpen && (
-          <nav id="mobile-nav" aria-label="Sections" className="space-y-4 border-t border-line px-5 py-4">
+          <nav id="mobile-nav" aria-label="Sections" className="animate-rise space-y-4 border-t border-line px-5 py-4">
             <NavList active={onHome ? active : -1} onPick={() => setMenuOpen(false)} />
             <div className="flex flex-wrap items-center justify-between gap-3">
               <Link

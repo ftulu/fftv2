@@ -7,7 +7,7 @@ import { Chevron, Section, Tags } from "./Section";
 
 /** Company logo when there is one, otherwise the two-letter monogram. */
 function Mark({ p, size }: { p: Project; size: "sm" | "lg" }) {
-  const box = size === "sm" ? "size-9 rounded-md p-1.5" : "size-24 rounded-2xl p-4 shadow-xl";
+  const box = size === "sm" ? "size-9 rounded-md p-1.5" : "size-24 rounded-2xl p-4 shadow-xl animate-pop [--pop-from:0.92]";
   return (
     <span aria-hidden="true" className={`grid shrink-0 place-items-center border border-line bg-white ${box}`}>
       {p.logo ? (
@@ -30,46 +30,49 @@ export function Projects() {
   };
 
   return (
-    <Section id="projects" aside={`${projects.length} projects · newest first`}>
-      <ol className="border-t border-line" onPointerMove={onMove} onPointerLeave={() => setHovered(null)}>
-        {projects.map((p) => (
-          <li key={p.title} className="border-b border-line" onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(p)}>
-            <details>
-              <summary className="flex items-center gap-4 py-4 transition-colors hover:text-accent">
-                <Mark p={p} size="sm" />
-                <span className="min-w-0 flex-1">
-                  <span className="block font-semibold">{p.title}</span>
-                  <span className="block truncate text-sm text-muted">{p.company}</span>
-                </span>
-                <Chevron />
-              </summary>
-              <div className="space-y-4 pb-6 pl-13">
-                <p className="text-xs text-muted">
-                  {p.role}
-                  {p.collab && <> · {p.collab}</>}
-                </p>
-                {p.body.map((t) => (
-                  <p key={t} className="max-w-2xl text-sm leading-relaxed">
-                    {t}
+    <>
+      <Section id="projects" aside={`${projects.length} projects · newest first`}>
+        <ol className="rows border-t border-line" onPointerMove={onMove} onPointerLeave={() => setHovered(null)}>
+          {projects.map((p) => (
+            <li key={p.title} className="border-b border-line" onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(p)}>
+              <details>
+                <summary className="flex items-center gap-4 py-4">
+                  <Mark p={p} size="sm" />
+                  <span className="min-w-0 flex-1">
+                    <span className="row-title block font-semibold">{p.title}</span>
+                    <span className="block truncate text-sm text-muted">{p.company}</span>
+                  </span>
+                  <Chevron />
+                </summary>
+                <div className="space-y-4 pb-6 pl-13">
+                  <p className="text-xs text-muted">
+                    {p.role}
+                    {p.collab && <> · {p.collab}</>}
                   </p>
-                ))}
-                {p.links && (
-                  <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                    {p.links.map((l) => (
-                      <li key={l.href}>
-                        <a href={l.href} target="_blank" rel="noopener" className="text-accent underline-offset-4 hover:underline">
-                          {l.label} ↗
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <Tags items={p.tags} />
-              </div>
-            </details>
-          </li>
-        ))}
-      </ol>
+                  {p.body.map((t) => (
+                    <p key={t} className="max-w-2xl text-sm leading-relaxed">
+                      {t}
+                    </p>
+                  ))}
+                  {p.links && (
+                    <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                      {p.links.map((l) => (
+                        <li key={l.href}>
+                          <a href={l.href} target="_blank" rel="noopener" className="text-accent underline-offset-4 hover:underline">
+                            {l.label} ↗
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <Tags items={p.tags} />
+                </div>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </Section>
+      {/* outside Section: its reveal transform would become the containing block of this fixed card */}
       <div
         ref={card}
         aria-hidden="true"
@@ -79,6 +82,6 @@ export function Projects() {
       >
         {hovered && <Mark p={hovered} size="lg" />}
       </div>
-    </Section>
+    </>
   );
 }

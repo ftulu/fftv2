@@ -50,8 +50,8 @@ export function CommandMenu() {
       open={open}
       onOpenChange={setOpen}
       label="Command menu"
-      overlayClassName="fixed inset-0 z-40 bg-ink/20 backdrop-blur-sm"
-      contentClassName="fixed left-1/2 top-[18vh] z-50 w-[92vw] max-w-lg -translate-x-1/2 overflow-hidden rounded-xl border border-line bg-paper shadow-2xl"
+      overlayClassName="animate-fade fixed inset-0 z-40 bg-ink/20 backdrop-blur-sm"
+      contentClassName="animate-pop fixed left-1/2 top-[18vh] z-50 w-[92vw] max-w-lg -translate-x-1/2 overflow-hidden rounded-xl border border-line bg-paper shadow-2xl"
     >
       <Command.Input
         placeholder="Type a command or search…"

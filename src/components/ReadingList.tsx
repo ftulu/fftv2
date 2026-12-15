@@ -45,14 +45,14 @@ export function ReadingList({ years }: { years: ReadingYear[] }) {
           </button>
         ))}
       </div>
-      <div className="border-t border-line">
+      <div className="rows border-t border-line">
         {years.map((y, i) => {
           const total = kinds.reduce((n, k) => n + y[k].length, 0);
           if (!total) return null;
           return (
             <details key={y.year} open={i === 0} className="border-b border-line">
               <summary className="flex items-center gap-4 py-3.5">
-                <span className="font-mono text-sm font-medium">{y.year}</span>
+                <span className="row-title font-mono text-sm font-medium">{y.year}</span>
                 <span className="flex-1 font-mono text-xs text-muted">{total} {total === 1 ? "title" : "titles"}</span>
                 <Chevron />
               </summary>

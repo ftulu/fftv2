@@ -4,13 +4,13 @@ import { Chevron, Section, Tags } from "./Section";
 export function ChangeLog() {
   return (
     <Section id="experience">
-      <ol className="overflow-hidden rounded-xl border border-line bg-paper">
+      <ol className="rows overflow-hidden rounded-xl border border-line bg-paper">
         {roles.map((r) => (
           <li key={r.title} className="border-b border-line last:border-b-0">
             <details>
               <summary className="flex items-start gap-4 px-5 py-4 hover:bg-bone">
                 <span className="min-w-0 flex-1">
-                  <span className="block font-semibold">{r.title}</span>
+                  <span className="row-title block font-semibold">{r.title}</span>
                   <span className="block text-xs tabular-nums text-muted sm:hidden">
                     {r.start ? `${r.start} – ${r.end}` : `until ${r.end}`}
                   </span>

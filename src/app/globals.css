@@ -11,6 +11,28 @@
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   /* one typeface site-wide by choice: small "mono" labels also use Manrope */
   --font-mono: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-rise: rise 0.3s cubic-bezier(0.2, 0, 0, 1);
+  --animate-pop: pop 0.2s cubic-bezier(0.2, 0, 0, 1);
+  --animate-fade: fade 0.2s ease;
+  /* individual translate/scale, so elements keep their own transform */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: var(--pop-from, 0.96);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
 }
 
 html {
@@ -59,6 +81,34 @@ details[open]::details-content {
   interpolate-size: allow-keywords;
 }
 
+/* Row lists: the hovered row slides and turns green, the other closed rows fade back */
+.rows details[open] > :not(summary) {
+  animation: var(--animate-rise);
+}
+.rows summary {
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+.rows summary > :not(:last-child),
+.rows .row-title {
+  transition: translate 0.2s cubic-bezier(0.2, 0, 0, 1), color 0.2s ease;
+}
+@media (hover: hover) {
+  .rows summary:hover .row-title {
+    color: var(--color-accent);
+  }
+  .rows:has(summary:hover) details:not([open]) > summary:not(:hover) {
+    opacity: 0.6;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rows summary:hover > :not(:last-child) {
+    translate: 6px 0;
+  }
+  .rows details:not([open]) > summary:hover .chev {
+    translate: 3px 0;
+  }
+}
+
 /* Section fade-in with scroll-driven animation; browsers without support just show content */
 @supports (animation-timeline: view()) {
   .reveal {
@@ -81,6 +131,7 @@ details[open]::details-content {
   *,
   *::before,
   *::after,
+  ::backdrop,
   details::details-content {
     animation: none !important;
     transition: none !important;

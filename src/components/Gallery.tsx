@@ -50,7 +50,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
         }}
         onClick={(e) => e.target === e.currentTarget && setIndex(null)}
         aria-label={current?.alt}
-        className="m-auto max-h-[92dvh] max-w-[92vw] bg-transparent p-0 backdrop:bg-ink/85"
+        className="m-auto max-h-[92dvh] max-w-[92vw] bg-transparent p-0 open:animate-pop backdrop:animate-fade backdrop:bg-ink/85"
       >
         {current && (
           <figure className="flex flex-col items-center gap-3">
