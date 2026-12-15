@@ -19,7 +19,7 @@
   @keyframes rise {
     from {
       opacity: 0;
-      translate: 0 6px;
+      translate: 0 var(--rise-from, 6px);
     }
   }
   @keyframes pop {
@@ -98,6 +98,15 @@ details[open]::details-content {
   }
   .rows:has(summary:hover) details:not([open]) > summary:not(:hover) {
     opacity: 0.6;
+  }
+}
+/* touch: no hover, so the open row carries the highlight */
+@media (hover: none) {
+  .rows details[open] .row-title {
+    color: var(--color-accent);
+  }
+  .rows details[open] > :not(summary) {
+    --rise-from: 12px;
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
