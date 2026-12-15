@@ -62,11 +62,11 @@ export const projects: Project[] = [
     monogram: "MB",
     logo: "/assets/logos/mercedes-benz.svg",
     company: "Mercedes-Benz AG",
-    title: "CISM Ticketing Tool Migration to ServiceNow",
+    title: "Legacy Ticketing Tool Migration to ServiceNow",
     role: "IT Service Management Process Manager",
     tags: ["ServiceNow", "Incident Management", "Workflow Design", "L1/L2/L3 Support"],
     body: [
-      "I participated in the migration of the CISM ticketing solution to the ServiceNow platform, ensuring a smooth transition for business-critical applications. I contributed to redesigning incident workflows, improving L1, L2 and L3 support processes, and supporting Product Owners in adopting ServiceNow best practices to increase operational efficiency and service quality.",
+      "I participated in the migration of an in-house legacy ticketing solution to the ServiceNow platform, ensuring a smooth transition for business-critical applications. I contributed to redesigning incident workflows, improving L1, L2 and L3 support processes, and supporting Product Owners in adopting ServiceNow best practices to increase operational efficiency and service quality.",
     ],
   },
   {

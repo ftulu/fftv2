@@ -25,7 +25,7 @@
   @keyframes pop {
     from {
       opacity: 0;
-      scale: var(--pop-from, 0.96);
+      scale: 0.96;
     }
   }
   @keyframes fade {

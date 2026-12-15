@@ -1,5 +1,7 @@
 export type Role = {
   company: string;
+  /** Shown on the right of the row on hover; no card without it. */
+  logo?: string;
   team: string;
   title: string;
   start: string;
@@ -12,11 +14,12 @@ export type Role = {
 export const roles: Role[] = [
   {
     company: "Mercedes-Benz AG",
+    logo: "/assets/logos/mercedes-benz.svg",
     team: "Software Quality & Process Engineering",
     title: "Senior IT Service Management Process Manager",
     start: "11.2023",
     end: "07.2026",
-    tech: ["ServiceNow ITSM", "CMDB", "AKS", "Rancher", "WebSphere", "IBM DB2", "Icinga", "Azure DevOps", "GitLab", "Terraform", "ITIL4"],
+    tech: ["ServiceNow", "ITSM", "CMDB", "AKS", "Rancher", "WebSphere", "IBM DB2", "Icinga", "Azure DevOps", "GitLab", "Terraform", "ITIL4"],
     bullets: [
       "Governed enterprise-wide IT Service Management processes for globally distributed, business-critical Product Data Management (PDM) services.",
       "Led 24×7 Major Incident Management as Manager on Duty (MoD), coordinating Development, Cloud, Infrastructure, Product and vendor teams during high-priority disruptions.",
@@ -30,11 +33,12 @@ export const roles: Role[] = [
   },
   {
     company: "Mercedes-Benz AG",
+    logo: "/assets/logos/mercedes-benz.svg",
     team: "Software Quality & Process Engineering",
     title: "IT Service Management Process Manager",
     start: "04.2023",
     end: "11.2023",
-    tech: ["ServiceNow ITSM", "Azure DevOps", "GitLab", "ITIL4"],
+    tech: ["ServiceNow", "ITSM", "Azure DevOps", "GitLab", "ITIL4"],
     bullets: [
       "Standardized enterprise ITSM processes through ServiceNow configuration and workflow optimization.",
       "Designed and documented global ITIL4 operational standards for Product Data Management services.",
@@ -45,11 +49,12 @@ export const roles: Role[] = [
   },
   {
     company: "Mercedes-Benz AG",
+    logo: "/assets/logos/mercedes-benz.svg",
     team: "Global Tech-Hub",
     title: "IT Service Management Specialist",
     start: "11.2021",
     end: "04.2023",
-    tech: ["ServiceNow", "CISM", "Smax", "Atlassian", "ITIL4"],
+    tech: ["ServiceNow", "OpenText SMAX", "Atlassian", "ITIL4"],
     bullets: [
       "Supported enterprise ServiceNow platform operations for global business applications.",
       "Implemented and improved ITSM processes aligned with ITIL4.",
@@ -59,11 +64,12 @@ export const roles: Role[] = [
   },
   {
     company: "ING",
+    logo: "/assets/logos/ing.svg",
     team: "IT Change & Problem Management",
     title: "IT Change and Problem Analyst",
     start: "09.2018",
     end: "11.2021",
-    tech: ["ServiceNow Change", "IRM", "CMDB", "JavaScript", "Azure DevOps", "SOX", "COBIT"],
+    tech: ["ServiceNow", "Change Management", "IRM", "CMDB", "JavaScript", "Azure DevOps", "SOX", "COBIT"],
     bullets: [
       "Configured and customized ServiceNow ITSM and Integrated Risk Management (IRM) modules for enterprise IT governance.",
       "Designed Change, Problem, Demand and Request workflows; customized forms and UI with JavaScript.",
@@ -75,11 +81,11 @@ export const roles: Role[] = [
   },
   {
     company: "LeasePlan · Gtech · Cimri.com · Garanti BBVA Technology",
-    team: "Internships & early career",
+    team: "Internships",
     title: "Software, BI and QA internships",
-    // exact dates not in the CV; shown as "until 09.2018"
+    // exact dates not in the CV; without a start, only `end` is shown
     start: "",
-    end: "09.2018",
+    end: "Early career",
     tech: ["C#", "ASP.NET", "Business Intelligence", "QA", "Agile"],
     bullets: [
       "Internships and early roles during university introduced me to software development, business intelligence, enterprise applications, quality assurance and Agile ways of working.",

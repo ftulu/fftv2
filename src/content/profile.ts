@@ -55,7 +55,7 @@ export const sections = [
 
 // Only used by the printable /cv page.
 export const toolkit: { key: string; values: string[] }[] = [
-  { key: "itsm", values: ["ServiceNow (ITSM, CMDB, IRM)", "Smax", "CISM"] },
+  { key: "itsm", values: ["ServiceNow (ITSM, CMDB, IRM)", "OpenText SMAX"] },
   { key: "frameworks", values: ["ITIL4", "SOX", "COBIT"] },
   { key: "devops", values: ["Azure DevOps", "GitLab", "Terraform", "Atlassian"] },
   { key: "platform", values: ["AKS", "Rancher", "WebSphere", "IBM DB2", "Icinga"] },

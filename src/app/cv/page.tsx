@@ -33,7 +33,7 @@ export default function CvPage() {
           <section key={r.title} className="break-inside-avoid">
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="font-semibold">{r.title}</h3>
-              <span className="shrink-0 font-mono text-xs text-muted">{r.start ? `${r.start} – ${r.end}` : `until ${r.end}`}</span>
+              <span className="shrink-0 font-mono text-xs text-muted">{r.start ? `${r.start} – ${r.end}` : r.end}</span>
             </div>
             <p className="text-muted">
               {r.company} · {r.team}

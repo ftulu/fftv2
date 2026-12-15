@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { roles } from "@/content/experience";
 import { Chevron, Section, Tags } from "./Section";
 
@@ -8,19 +9,27 @@ export function ChangeLog() {
         {roles.map((r) => (
           <li key={r.title} className="border-b border-line last:border-b-0">
             <details>
-              <summary className="flex items-start gap-4 px-5 py-4 hover:bg-bone">
+              <summary className="group flex items-start gap-4 px-5 py-4 hover:bg-bone">
                 <span className="min-w-0 flex-1">
                   <span className="row-title block font-semibold">{r.title}</span>
                   <span className="block text-xs tabular-nums text-muted sm:hidden">
-                    {r.start ? `${r.start} – ${r.end}` : `until ${r.end}`}
+                    {r.start ? `${r.start} – ${r.end}` : r.end}
                   </span>
                   <span className="block text-sm text-muted">
                     {r.company} · {r.team}
                   </span>
                 </span>
+                {r.logo && (
+                  // negative margin: the card must not make the row taller
+                  <span aria-hidden="true" className="-my-1.5 hidden shrink-0 self-center sm:block">
+                    <span className="grid size-14 scale-90 place-items-center rounded-xl border border-line bg-white opacity-0 shadow-md transition duration-200 group-hover:scale-100 group-hover:opacity-100">
+                      <Image src={r.logo} alt="" width={64} height={64} unoptimized className="size-9 object-contain" />
+                    </span>
+                  </span>
+                )}
                 <span className="flex shrink-0 items-center gap-3 pt-0.5">
                   <span className="hidden text-xs tabular-nums text-muted sm:inline">
-                    {r.start ? `${r.start} – ${r.end}` : `until ${r.end}`}
+                    {r.start ? `${r.start} – ${r.end}` : r.end}
                   </span>
                   <Chevron />
                 </span>
