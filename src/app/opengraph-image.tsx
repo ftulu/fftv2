@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { profile } from "@/content/profile";
+import { profile, sections } from "@/content/profile";
 
 export const alt = `${profile.name} · ${profile.title}`;
 export const size = { width: 1200, height: 630 };
@@ -22,7 +22,7 @@ export default async function OpengraphImage() {
           <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -3 }}>{`${profile.name}.`}</div>
           <div style={{ fontSize: 36, color: "#5f5e57" }}>{profile.title}</div>
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#5f5e57" }}>ServiceNow · ITIL 4 · Major Incident · Change & Problem Management</div>
+        <div style={{ display: "flex", fontSize: 26, color: "#5f5e57" }}>{sections.slice(1).map((s) => s.label).join(" · ")}</div>
       </div>
     ),
     {
