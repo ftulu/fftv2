@@ -28,7 +28,8 @@ export function Hero() {
         <div className="flex flex-col-reverse gap-8 sm:flex-row">
           <div className="min-w-0 flex-1 space-y-4 leading-relaxed hyphens-auto sm:text-justify">
             <p>
-              I am an IT Service Management professional who has delivered enterprise-scale ITSM at{" "}
+              I am a Senior IT Service Management professional with 8+ years of experience, currently at{" "}
+              <A href="https://www.intertech.com.tr">Intertech</A>. Before that, I delivered enterprise-scale ITSM at{" "}
               <A href="https://www.mercedes-benz.com.tr/passengercars/the-brand/sdc-en.html">Mercedes-Benz Tech Turkey</A> and{" "}
               <A href="https://www.ing.com.tr/en">ING</A>, working with Development, Cloud, Infrastructure and Product teams
               on the governance and operational excellence of business-critical services.

@@ -22,7 +22,7 @@ export default async function OpengraphImage() {
           <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -3 }}>{`${profile.name}.`}</div>
           <div style={{ fontSize: 36, color: "#5f5e57" }}>{profile.title}</div>
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#5f5e57" }}>ServiceNow · ITIL4 · Major Incident · Change & Problem Management</div>
+        <div style={{ display: "flex", fontSize: 26, color: "#5f5e57" }}>ServiceNow · ITIL 4 · Major Incident · Change & Problem Management</div>
       </div>
     ),
     {

@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { profile, socials } from "@/content/profile";
 import { Sidebar } from "@/components/Sidebar";
 import { CommandMenu } from "@/components/CommandMenu";
+import { ResumeDialog } from "@/components/ResumeDialog";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
         </div>
         <CommandMenu />
+        <ResumeDialog />
         <Analytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>

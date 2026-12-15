@@ -85,7 +85,7 @@ details[open]::details-content {
 .rows details[open] > :not(summary) {
   animation: var(--animate-rise);
 }
-.rows summary {
+.rows :is(summary, .row-static) {
   transition: opacity 0.2s ease, background-color 0.2s ease;
 }
 .rows summary > :not(:last-child),
@@ -96,7 +96,7 @@ details[open]::details-content {
   .rows summary:hover .row-title {
     color: var(--color-accent);
   }
-  .rows:has(summary:hover) details:not([open]) > summary:not(:hover) {
+  .rows:has(summary:hover) :is(details:not([open]) > summary:not(:hover), .row-static) {
     opacity: 0.6;
   }
 }

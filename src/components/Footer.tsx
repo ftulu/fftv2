@@ -17,7 +17,7 @@ export function Footer() {
         ))}
         <li>
           <a href={profile.cvPdf} download={profile.cvDownloadName} className="font-medium text-accent">
-            Résumé (PDF)
+            Resume (PDF)
           </a>
         </li>
       </ul>

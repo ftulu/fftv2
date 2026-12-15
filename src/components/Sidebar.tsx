@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { profile, sections, socials } from "@/content/profile";
+import { ResumeLink } from "./ResumeDialog";
 import { DownloadHint, openCommandMenu } from "./ShortcutHint";
 
 const pad = (i: number) => String(i + 1).padStart(2, "0");
@@ -102,19 +103,20 @@ export function Sidebar() {
           </nav>
         </div>
         <div className="space-y-5">
-          <div className="flex gap-2">
-            <Link href="/cv" className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white hover:opacity-90">
-              View CV online
-            </Link>
-            <button
-              onClick={openCommandMenu}
-              className="rounded-md border border-line px-2.5 py-1.5 font-mono text-xs text-muted hover:text-ink"
-              aria-label="Open command menu"
-            >
-              ⌘K
-            </button>
+          <div className="space-y-2">
+            <div className="flex gap-2">
+              <ResumeLink className="flex h-9 flex-1 items-center justify-center rounded-md bg-accent px-3 text-sm font-medium text-white transition-opacity hover:opacity-90" />
+              <button
+                type="button"
+                onClick={openCommandMenu}
+                className="h-9 rounded-md border border-line px-3 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+                aria-label="Open command menu"
+              >
+                ⌘K
+              </button>
+            </div>
+            <DownloadHint />
           </div>
-          <DownloadHint compact />
           <Socials />
         </div>
       </aside>
@@ -141,16 +143,10 @@ export function Sidebar() {
           <nav id="mobile-nav" aria-label="Sections" className="animate-rise space-y-4 border-t border-line px-5 py-4">
             <NavList active={onHome ? active : -1} onPick={() => setMenuOpen(false)} />
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <Link
-                href="/cv"
-                onClick={() => setMenuOpen(false)}
-                className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white"
-              >
-                View CV online
-              </Link>
+              <ResumeLink className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white" />
               <Clock />
             </div>
-            <DownloadHint compact />
+            <DownloadHint />
           </nav>
         )}
       </header>

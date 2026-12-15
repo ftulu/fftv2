@@ -24,7 +24,7 @@ npm run build && npx eslint . && npx tsc --noEmit
 | `public/assets/` | CV PDF, project PDFs, photos, icons (same layout as v1) |
 | `scripts/` | `spotify-token.mjs` (one-time), `check-apis.ts` |
 
-Shortcuts: `R` downloads the CV PDF, `⌘K` / `Ctrl+K` opens the command menu. To swap the CV, replace `public/assets/resume_fft.pdf`.
+Shortcuts: `R` downloads the CV PDF, `⌘K` / `Ctrl+K` opens the command menu. To swap the CV, replace `public/assets/Fethi-Firat-Tulu-CV.pdf`.
 
 ## Live data setup
 

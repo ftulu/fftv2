@@ -19,7 +19,7 @@ export const projects: Project[] = [
     company: "Mercedes-Benz AG",
     title: "Enterprise Major Incident Management",
     role: "Senior IT Service Management Process Manager",
-    tags: ["ServiceNow", "Major Incident Management", "ITIL4", "RCA", "Stakeholder Management"],
+    tags: ["ServiceNow", "Major Incident Management", "ITIL 4", "RCA", "Stakeholder Management"],
     body: [
       "As a 24×7 Manager on Duty (MoD), I coordinated the resolution of business-critical production incidents across globally distributed Mercedes-Benz applications. I facilitated incident bridges, coordinated cross-functional Development, Cloud, Infrastructure and Product teams, ensured effective stakeholder communication, and contributed to post-incident reviews and continuous service improvements to strengthen operational resilience.",
     ],
@@ -30,7 +30,7 @@ export const projects: Project[] = [
     company: "Mercedes-Benz AG",
     title: "Product Data Management (PDM) Governance",
     role: "Senior IT Service Management Process Manager",
-    tags: ["ServiceNow", "ITSM", "Incident", "Change", "Problem", "ITIL4"],
+    tags: ["ServiceNow", "ITSM", "Incident", "Change", "Problem", "ITIL 4"],
     body: [
       "Contributed to the governance and continuous improvement of the Product Data Management (PDM) ecosystem by standardizing IT Service Management processes across multiple enterprise applications. Supported the definition of operational procedures, ServiceNow governance activities and cross-functional collaboration to improve service quality, process maturity and operational consistency.",
     ],
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     title: "Build-Up of a New ITSM Team for PDM",
     role: "Senior IT Service Management Process Manager",
     collab: "with Mehmet Mert Halepli",
-    tags: ["ServiceNow", "ITIL4", "Major Incident", "Change", "Problem", "Team Build-Up"],
+    tags: ["ServiceNow", "ITIL 4", "Major Incident", "Change", "Problem", "Team Build-Up"],
     body: [
       "A dedicated IT Service Management team was established for the Product Data Management (PDM) ecosystem, including some internal applications. I contributed to the design and implementation of the team's operating model, taking an active role in recruitment, onboarding and service readiness. My responsibilities included establishing governance for Major Incident, Incident, Change and Problem Management processes, ensuring consistent service delivery for globally distributed business-critical applications.",
     ],

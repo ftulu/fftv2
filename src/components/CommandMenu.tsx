@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import { profile, sections, socials } from "@/content/profile";
 import { downloadCv } from "./download-cv";
+import { viewResume } from "./ResumeDialog";
 
 const isTyping = (t: EventTarget | null) =>
   t instanceof HTMLElement && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName));
@@ -59,12 +60,12 @@ export function CommandMenu() {
       />
       <Command.List className="max-h-[50vh] overflow-y-auto p-1">
         <Command.Empty className="px-4 py-6 text-center text-sm text-muted">No results.</Command.Empty>
-        <Command.Group heading="Résumé" className={group}>
+        <Command.Group heading="Resume" className={group}>
           <Command.Item className={item} onSelect={run(downloadCv)}>
-            Download CV (PDF) <kbd className="font-mono text-xs text-muted">R</kbd>
+            Download Resume (PDF) <kbd className="font-mono text-xs text-muted">R</kbd>
           </Command.Item>
-          <Command.Item className={item} onSelect={run(() => router.push("/cv"))}>
-            View CV online
+          <Command.Item className={item} onSelect={run(viewResume)}>
+            View Resume
           </Command.Item>
         </Command.Group>
         <Command.Group heading="Go to" className={group}>
